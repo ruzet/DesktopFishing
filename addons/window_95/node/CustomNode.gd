@@ -69,8 +69,14 @@ func _gui_input(Event: InputEvent) -> void:
 				HoldingTop = true
 				accept_event()
 		else: HoldingTop = false
-	elif Event is InputEventMouseMotion && HoldingTop:
+
+func _input(Event: InputEvent) -> void:
+	if !Draggable || !HoldingTop: return
+	if Event is InputEventMouseMotion && HoldingTop:
 		position += Event.relative
+		accept_event()
+	elif Event is InputEventMouseButton && Event.button_index == MOUSE_BUTTON_LEFT && !Event.is_pressed():
+		HoldingTop = false
 		accept_event()
 
 func _ready() -> void:
