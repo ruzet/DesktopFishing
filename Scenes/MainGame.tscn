@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://d0qgd2x041yy8" path="res://Assets/PatchRegular.png" id="8_73a8k"]
 [ext_resource type="Texture2D" uid="uid://qtchm7yy0i0u" path="res://Aseprite Files/Exports/WaterTop.png" id="8_q8sds"]
 [ext_resource type="Texture2D" uid="uid://b71bl5psijt48" path="res://Assets/PatchInverted.png" id="9_q8sds"]
+[ext_resource type="Texture2D" uid="uid://dstu3k8qmd8f4" path="res://Aseprite Files/Exports/Logo.png" id="10_yr2pg"]
 [ext_resource type="FontFile" uid="uid://cqgw3s3otwwwf" path="res://Assets/Battlenet.ttf" id="11_ylpyt"]
 [ext_resource type="Texture2D" uid="uid://ddr60e0wuticw" path="res://Aseprite Files/Exports/WaterBottom.png" id="13_yr2pg"]
 [ext_resource type="Script" uid="uid://d0gsb6vbpati6" path="res://addons/window_95/node/CustomNode.gd" id="14_ylpyt"]
@@ -291,9 +292,6 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rq3qu"]
 size = Vector2(440, 50)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_rq3qu"]
-radius = 5.0
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rq3qu"]
 texture = ExtResource("8_73a8k")
 texture_margin_left = 4.0
@@ -308,6 +306,9 @@ texture_margin_top = 4.0
 texture_margin_right = 4.0
 texture_margin_bottom = 4.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_rq3qu"]
+radius = 5.0
+
 [node name="MainGame" type="Node2D" unique_id=1922882268]
 
 [node name="Desktop" type="CanvasLayer" parent="." unique_id=77179227]
@@ -318,6 +319,7 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 800.0
 offset_bottom = 600.0
+mouse_filter = 2
 
 [node name="Background" type="Panel" parent="Desktop/Root" unique_id=765750696]
 layout_mode = 1
@@ -326,6 +328,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_rq3qu")
 
 [node name="Window1" type="NinePatchRect" parent="Desktop/Root" unique_id=1343961398]
@@ -467,6 +470,38 @@ position = Vector2(471, 450)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Desktop/Root/WaterArea" unique_id=1902275674]
 shape = SubResource("RectangleShape2D_rq3qu")
+
+[node name="StartButton" type="Button" parent="Desktop/Root" unique_id=1666946671]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 564.0
+offset_right = 111.0
+offset_bottom = 598.0
+focus_mode = 0
+mouse_filter = 1
+theme_override_styles/normal = SubResource("StyleBoxTexture_rq3qu")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_muyn6")
+theme_override_styles/hover = SubResource("StyleBoxTexture_rq3qu")
+toggle_mode = true
+
+[node name="Icon" type="TextureRect" parent="Desktop/Root/StartButton" unique_id=1775821006]
+layout_mode = 0
+offset_left = 1.0
+offset_top = -3.0
+offset_right = 45.0
+offset_bottom = 41.0
+texture = ExtResource("10_yr2pg")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Desktop/Root/StartButton" unique_id=1305434035]
+layout_mode = 0
+offset_left = 47.0
+offset_right = 105.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("11_ylpyt")
+theme_override_font_sizes/font_size = 33
+text = "Start"
 
 [node name="ReelWindowRestraint" type="Control" parent="Desktop/Root" unique_id=329947417]
 unique_name_in_owner = true
