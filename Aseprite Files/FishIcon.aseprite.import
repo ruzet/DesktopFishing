@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://e2qefe3lrp21"
+path="res://.godot/imported/FishIcon.aseprite-646a0ac8ab404bea13a5dbbae3498742.res"
+
+[deps]
+
+source_file="res://Aseprite Files/FishIcon.aseprite"
+dest_files=["res://.godot/imported/FishIcon.aseprite-646a0ac8ab404bea13a5dbbae3498742.res"]
+
+[params]
+

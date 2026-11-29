@@ -27,6 +27,10 @@ window/stretch/scale_mode="integer"
 
 enabled=PackedStringArray("res://addons/AsepriteWizard/plugin.cfg", "res://addons/godot_super-wakatime/plugin.cfg", "res://addons/window_95/plugin.cfg")
 
+[global_group]
+
+Window95Windows=""
+
 [gui]
 
 common/auto_focus_strategy=1
