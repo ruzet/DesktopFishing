@@ -74,6 +74,9 @@ func _gui_input(Event: InputEvent) -> void:
 		accept_event()
 
 func _ready() -> void:
+	if find_child("Title"): find_child("Title").queue_free()
+	if find_child("Close"): find_child("Close").queue_free()
+	if find_child("FishButton"): find_child("FishButton").queue_free()
 	_SetButtonProperties(CloseButton, "Close", _CloseWindow)
 	_SetButtonProperties(FishButton, "FishButton", _SetFishingWindow)
 	TitleLabel.add_theme_font_override("font", preload("res://Assets/Battlenet.ttf"))

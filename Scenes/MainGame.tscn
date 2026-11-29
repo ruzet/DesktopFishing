@@ -18,9 +18,6 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rq3qu"]
 bg_color = Color(0, 0.5254902, 0.5372549, 1)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_rq3qu"]
-radius = 5.0
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_muyn6"]
 bg_color = Color(0.7647059, 0.7647059, 0.7647059, 1)
 border_width_top = 2
@@ -309,7 +306,10 @@ texture_margin_top = 4.0
 texture_margin_right = 4.0
 texture_margin_bottom = 4.0
 
-[node name="Node2D" type="Node2D" unique_id=1922882268]
+[sub_resource type="CircleShape2D" id="CircleShape2D_rq3qu"]
+radius = 5.0
+
+[node name="MainGame" type="Node2D" unique_id=1922882268]
 
 [node name="Desktop" type="CanvasLayer" parent="." unique_id=77179227]
 
@@ -329,19 +329,6 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_rq3qu")
 
-[node name="Bobber" type="RigidBody2D" parent="Desktop/Root" unique_id=1135573493]
-unique_name_in_owner = true
-visible = false
-position = Vector2(361, 378)
-linear_damp = 1.5
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Desktop/Root/Bobber" unique_id=886614201]
-shape = SubResource("CircleShape2D_rq3qu")
-
-[node name="Sprite2D" type="Sprite2D" parent="Desktop/Root/Bobber" unique_id=1041959228]
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("4_ybmw1")
-
 [node name="Window1" type="NinePatchRect" parent="Desktop/Root" unique_id=1343961398]
 layout_mode = 0
 offset_left = 30.0
@@ -357,14 +344,15 @@ script = ExtResource("14_ylpyt")
 Title = "window 1"
 WaterColor = Color(1, 1, 1, 0.39215687)
 Fishable = true
+Draggable = true
 metadata/_custom_type_script = "uid://d0gsb6vbpati6"
 
 [node name="Window2" type="NinePatchRect" parent="Desktop/Root" unique_id=1178686211]
 layout_mode = 0
-offset_left = 425.0
-offset_top = 58.0
-offset_right = 660.0
-offset_bottom = 174.0
+offset_left = 304.0
+offset_top = 25.0
+offset_right = 675.0
+offset_bottom = 213.0
 texture = ExtResource("2_frf35")
 patch_margin_left = 8
 patch_margin_top = 21
@@ -374,9 +362,12 @@ script = ExtResource("14_ylpyt")
 Title = "window 2"
 WaterColor = Color(1, 1, 1, 0.39215687)
 Fishable = true
+Draggable = true
 metadata/_custom_type_script = "uid://d0gsb6vbpati6"
 
 [node name="WaterTop" type="TextureRect" parent="Desktop/Root" unique_id=587078940]
+unique_name_in_owner = true
+visible = false
 modulate = Color(1, 1, 1, 0.45882353)
 layout_mode = 0
 offset_left = 251.0
@@ -387,6 +378,8 @@ texture = ExtResource("8_q8sds")
 stretch_mode = 1
 
 [node name="WaterBottom" type="TextureRect" parent="Desktop/Root" unique_id=673784799]
+unique_name_in_owner = true
+visible = false
 modulate = Color(1, 1, 1, 0.45882353)
 layout_mode = 0
 offset_left = 251.0
@@ -504,11 +497,24 @@ text = "Start"
 [node name="ReelWindowRestraint" type="Control" parent="Desktop/Root" unique_id=329947417]
 unique_name_in_owner = true
 anchors_preset = 0
-offset_left = 28.0
-offset_top = 23.0
-offset_right = 764.0
-offset_bottom = 540.0
+offset_left = 130.0
+offset_top = 111.0
+offset_right = 661.0
+offset_bottom = 440.0
 mouse_filter = 2
+
+[node name="Bobber" type="RigidBody2D" parent="Desktop/Root" unique_id=1135573493]
+unique_name_in_owner = true
+visible = false
+position = Vector2(361, 378)
+linear_damp = 1.5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Desktop/Root/Bobber" unique_id=886614201]
+shape = SubResource("CircleShape2D_rq3qu")
+
+[node name="Sprite2D" type="Sprite2D" parent="Desktop/Root/Bobber" unique_id=1041959228]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("4_ybmw1")
 
 [node name="ReelWindow" type="NinePatchRect" parent="Desktop/Root" unique_id=1876311188]
 unique_name_in_owner = true
@@ -525,9 +531,7 @@ patch_margin_bottom = 8
 script = ExtResource("14_ylpyt")
 Title = "Reel"
 WaterColor = Color(1, 1, 1, 0.39215687)
-Fishable = null
 Closable = false
-CurrentFishingWindow = null
 metadata/_custom_type_script = "uid://d0gsb6vbpati6"
 
 [node name="ReelButton" type="Button" parent="Desktop/Root/ReelWindow" unique_id=1859870351]

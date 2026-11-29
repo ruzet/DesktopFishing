@@ -49,12 +49,28 @@ func _process(Delta: float) -> void:
 			if ReelButtonOnScreen:
 				ReelWindow.global_position = Vector2(-161.0, 244)
 				ReelButtonOnScreen = false
+	_ChangeWater()
 
 func _ReelButtonPressed():
 	if CurrentState == State.Reeling && ReelButtonOnScreen:
 		FishingProgress += 15
 		ReelWindow.global_position = Vector2(-161.0, 244)
 		ReelButtonOnScreen = false
+
+func _ChangeWater():
+	var HasFishingWindow = false
+	var FishingWindowColor = Color.WHITE
+	for LoadedWindow: Window95 in get_tree().get_nodes_in_group("Window95Windows"):
+		if LoadedWindow.CurrentFishingWindow:
+			HasFishingWindow = true
+			FishingWindowColor = LoadedWindow.WaterColor
+			break
+	
+	if HasFishingWindow: 
+		%WaterTop.modulate = FishingWindowColor
+		%WaterBottom.modulate = FishingWindowColor
+	%WaterTop.visible = HasFishingWindow
+	%WaterBottom.visible = HasFishingWindow
 
 func _RandomizeReelButton(Randomize: bool):
 	if !ReelButtonOnScreen:
