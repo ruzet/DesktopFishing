@@ -39,7 +39,7 @@ func _process(Delta: float) -> void:
 		if !AnimPlayer.is_playing(): AnimPlayer.play()
 
 		_RandomizeReelButton(true)
-		AnimPlayer.speed_scale = remap(FishingProgress, 0, 100, 5, 0.2)
+		AnimPlayer.speed_scale = remap(FishingProgress, 0, 100, 5, 0.05)
 		FishingProgress -= Delta * 5
 		if FishingProgress < 0:
 			_ReturnToIdle()
@@ -108,6 +108,17 @@ func _ReturnToIdle():
 	CurrentState = State.Idle
 
 func _CastLine():
+	var ActiveWindow = false
+	for LoadedWindow: Window95 in get_tree().get_nodes_in_group("Window95Windows"):
+		if LoadedWindow.CurrentFishingWindow:
+			ActiveWindow = true
+			break
+	
+	if !ActiveWindow:
+		%Warning.position = Vector2(278, 247)
+		$"../Error".play()
+		return
+	
 	CurrentState = State.Casting
 	AnimPlayer.current_animation = "Wind Up"
 	AnimPlayer.play()
