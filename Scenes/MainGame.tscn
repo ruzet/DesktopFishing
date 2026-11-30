@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://caqbism4h7ft7" path="res://Aseprite Files/Exports/CappoWindUp.png" id="5_iuea6"]
 [ext_resource type="Texture2D" uid="uid://d0qgd2x041yy8" path="res://Assets/PatchRegular.png" id="8_73a8k"]
 [ext_resource type="Texture2D" uid="uid://qtchm7yy0i0u" path="res://Aseprite Files/Exports/WaterTop.png" id="8_q8sds"]
+[ext_resource type="Script" uid="uid://df5ex1f231j1n" path="res://Scripts/Time.gd" id="8_r5sjn"]
 [ext_resource type="Texture2D" uid="uid://b71bl5psijt48" path="res://Assets/PatchInverted.png" id="9_q8sds"]
 [ext_resource type="Texture2D" uid="uid://dstu3k8qmd8f4" path="res://Aseprite Files/Exports/Logo.png" id="10_yr2pg"]
 [ext_resource type="FontFile" uid="uid://cqgw3s3otwwwf" path="res://Assets/Battlenet.ttf" id="11_ylpyt"]
@@ -24,6 +25,13 @@ bg_color = Color(0, 0.5254902, 0.5372549, 1)
 bg_color = Color(0.7647059, 0.7647059, 0.7647059, 1)
 border_width_top = 2
 border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ep5gm"]
+texture = ExtResource("9_q8sds")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kvfik"]
 atlas = ExtResource("4_d4f28")
@@ -397,7 +405,7 @@ mouse_filter = 2
 texture = ExtResource("13_yr2pg")
 
 [node name="Bridge" type="TextureRect" parent="Desktop/Root" unique_id=1474801851]
-modulate = Color(1, 1, 1, 0.38039216)
+modulate = Color(1, 1, 1, 0.10980392)
 layout_mode = 0
 offset_top = 268.0
 offset_right = 477.0
@@ -413,6 +421,30 @@ offset_right = 800.0
 offset_bottom = 600.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_muyn6")
+
+[node name="TimeIndent" type="Panel" parent="Desktop/Root" unique_id=1868967408]
+layout_mode = 0
+offset_left = 697.0
+offset_top = 565.0
+offset_right = 796.0
+offset_bottom = 595.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_ep5gm")
+
+[node name="Label" type="Label" parent="Desktop/Root/TimeIndent" unique_id=2128066289]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("11_ylpyt")
+theme_override_font_sizes/font_size = 25
+text = "10:10 PM"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("8_r5sjn")
 
 [node name="Cappo" type="AnimatedSprite2D" parent="Desktop/Root" unique_id=1259837316]
 position = Vector2(318, 379)
