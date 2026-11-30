@@ -1,7 +1,7 @@
 extends Control
 
 func _ready() -> void:
-	if true: get_tree().change_scene_to_file("res://Scenes/MainGame.tscn")
+	if false: get_tree().change_scene_to_file("res://Scenes/MainGame.tscn")
 	else:
 		await get_tree().create_timer(2).timeout
 		var UncoverTween = create_tween()
